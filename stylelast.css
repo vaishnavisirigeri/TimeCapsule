@@ -1,0 +1,337 @@
+ :root {
+      --bg-dark: #0f1724;
+      --bg-light: #f0f4f8;
+      --text-dark: #e6eef6;
+      --text-light: #222;
+      --accent: #22c55e;
+      --muted-dark: #94a3b8;
+      --muted-light: #555;
+      --glass-dark: rgba(255,255,255,0.04);
+      --glass-light: rgba(0,0,0,0.05);
+      --blur: 8px;
+    }
+    body {
+      margin: 0; font-family: Inter, system-ui, Arial; background: var(--bg-dark); color: var(--text-dark);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    body.light {
+      background: var(--bg-light);
+      color: var(--text-light);
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px; background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      background-color: var(--glass-dark);
+      transition: background-color 0.3s ease;
+    }
+    body.light header {
+      background-color: var(--glass-light);
+      border-color: rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 0; font-size: 1.25rem; letter-spacing: 0.5px;
+    }
+    #themeToggle {
+      background: var(--accent); border: none; border-radius: 8px;
+      padding: 8px 12px; color: #001b0a; cursor: pointer;
+      font-size: 1.2rem;
+    }
+    main {
+      flex: 1; padding: 18px; max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+
+    /* Landing Page */
+    #landingPage {
+      display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 24px;
+      min-height: 70vh;
+    }
+    .landing-btn {
+      cursor: pointer;
+      background: var(--accent);
+      color: #001b0a;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 24px 48px;
+      border-radius: 16px;
+      border: none;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.5);
+      transition: transform 0.2s ease;
+      user-select: none;
+      min-width: 180px;
+      text-align: center;
+    }
+    .landing-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Section containers - hidden by default */
+    .section-container {
+      display: none;
+      flex-direction: column;
+    }
+    .section-container.active {
+      display: flex;
+    }
+
+    /* Tabs inside each section */
+    .tab-btns {
+      display: flex; gap: 12px; margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      color: var(--muted-dark);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+    body.light .tab-btn {
+      color: var(--muted-light);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #001b0a;
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Tab panels */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Common form controls */
+    .add-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .add-controls input[type="text"],
+    .add-controls input[type="date"],
+    .add-controls input[type="password"],
+    .add-controls input[type="file"] {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: transparent;
+      color: inherit;
+      min-width: 160px;
+      transition: border-color 0.3s;
+    }
+    body.light .add-controls input[type="text"],
+    body.light .add-controls input[type="date"],
+    body.light .add-controls input[type="password"],
+    body.light .add-controls input[type="file"] {
+      border-color: #ccc;
+      background: #fff;
+      color: #222;
+    }
+    .add-controls input[type="file"] {
+      padding: 6px;
+      min-width: 120px;
+    }
+    .add-controls button {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #001b0a;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.3s;
+    }
+    .add-controls button:hover {
+      background: #16a34a;
+    }
+
+    /* Grid for cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 12px;
+      padding: 8px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.03);
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    body.light .card {
+      background: #fff;
+      border-color: #ddd;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+    }
+    body.light .card:hover {
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .card .caption {
+      padding: 8px 4px;
+      font-size: 0.9rem;
+      color: var(--muted-dark);
+      flex-grow: 1;
+    }
+    body.light .card .caption {
+      color: var(--muted-light);
+    }
+
+    /* Memory card variations for upcoming/unlocked */
+    .mem-overlay {
+      position: absolute;
+      inset: 8px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.9);
+      gap: 8px;
+      backdrop-filter: blur(var(--blur));
+      background: linear-gradient(180deg, rgba(10,10,10,0.25), rgba(10,10,10,0.25));
+    }
+    body.light .mem-overlay {
+      color: #111;
+      background: linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0.3));
+      backdrop-filter: blur(6px);
+    }
+
+    .blurred {
+      filter: blur(5px) grayscale(0.15);
+      transform: scale(0.995);
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .countdown {
+      font-size: 2rem;
+      color: white;
+      margin-top: 6px;
+    }
+    body.light .countdown {
+      color: var(--muted-light);
+    }
+
+    /* Vault locked message */
+    .vault-closed {
+      padding: 12px;
+      background: rgba(0,0,0,0.35);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      color: var(--muted-dark);
+      margin-bottom: 12px;
+    }
+    body.light .vault-closed {
+      background: rgba(255,255,255,0.35);
+      color: var(--muted-light);
+    }
+
+    /* Buttons inside cards */
+    .card button {
+      margin-top: 8px;
+      background: #ef4444;
+      border: none;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+    .card button:hover {
+      background: #b91c1c;
+    }
+
+    /* Vault access inputs */
+    .vault-access {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .vault-access input {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: transparent;
+      color: inherit;
+      min-width: 160px;
+      transition: border-color 0.3s;
+    }
+    body.light .vault-access input {
+      border-color: #ccc;
+      background: #fff;
+      color: #222;
+    }
+    .vault-access button {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #001b0a;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.3s;
+    }
+    .vault-access button:hover {
+      background: #16a34a;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .add-controls input[type="text"],
+      .add-controls input[type="date"],
+      .vault-setup input,
+      .vault-access input {
+        min-width: 120px;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      #landingPage {
+        flex-direction: column;
+        gap: 18px;
+      }
+      .landing-btn {
+        width: 100%;
+        min-width: auto;
+      }
+      .header{
+        font-family: Inter, system-ui, Arial;
+        font-size: xx-large;
+      }
+      .logo{
+        font-family: 'Courier New', Courier, monospace;
+        font-size: large;
+        font-style: italic;
+        text-shadow: #94a3b8;
+      }
+    }

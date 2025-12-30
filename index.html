@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TimeCapsule — Cozy</title>
+<link rel="stylesheet" href="stylelast.css">
+</head>
+<body data-theme="cozy">
+
+<header>
+  <div class="brand">
+    <h1>TimeCapsule</h1>
+    <small class="muted">Favorites • Memories • Personal Vault</small>
+  </div>
+
+  <div class="center-header">
+    
+    <div class="theme-row">
+      <!-- <button id="themeToggle">Toggle</button> -->
+    </div>
+    <div id="tagline" style="font-family: 'Courier New', Courier, monospace;font-size: x-large;">Cherish today. Relive tomorrow.</div>
+    
+  </div>
+
+  <!-- ADDED: user display + logout -->
+  <div id="userDisplay" class="right-controls">Not signed in</div>
+  <button id="themeToggle">Toggle</button>
+  <button id="logoutBtn" style="margin-left:12px;padding:8px 10px;border-radius:8px;border:none;background:#ef4444;color:#fff;cursor:pointer">Logout</button>
+</header>
+
+<main>
+ <!-- Landing Page -->
+    <section id="landingPage">
+      <button class="landing-btn" data-section="favorites">Favorites ❤</button>
+      <button class="landing-btn" data-section="memories">Memories 🕰</button>
+      <button class="landing-btn" data-section="locked">Locked Vault 🔒</button>
+    </section>
+
+    <!-- Favorites Section -->
+    <section id="favoritesSection" class="section-container">
+      <div class="tab-btns" id="favoritesTabs">
+        <button class="tab-btn active" data-tab="favAdd">Add Favorite</button>
+        <button class="tab-btn" data-tab="favView">View Favorites</button>
+        <button class="tab-btn" id="favBackBtn" style="margin-left:auto; background:#ccc; color:#333;">Back</button>
+      </div>
+      <div id="favAdd" class="tab-panel active">
+        <div class="add-controls">
+          <input type="file" id="favFile" accept="image/*" />
+          <input type="text" id="favUrl" placeholder="Or paste image URL" />
+          <input type="text" id="favCaption" placeholder="Caption (optional)" />
+          <button id="addFav">Add to Favorites</button>
+        </div>
+      </div>
+      <div id="favView" class="tab-panel">
+        <div id="favGrid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- Memories Section -->
+    <section id="memoriesSection" class="section-container">
+      <div class="tab-btns" id="memoriesTabs">
+        <button class="tab-btn active" data-tab="memAdd">Add Memory</button>
+        <button class="tab-btn" data-tab="memUpcoming">Upcoming Memories</button>
+        <button class="tab-btn" data-tab="memUnlocked">Unlocked Memories</button>
+        <button class="tab-btn" id="memBackBtn" style="margin-left:auto; background:#ccc; color:#333;">Back</button>
+      </div>
+      <div id="memAdd" class="tab-panel active">
+        <div class="add-controls">
+          <input type="file" id="memFile" accept="image/*" />
+          <input type="text" id="memUrl" placeholder="Or paste image URL" />
+          <input type="text" id="memNote" placeholder="Short note" />
+          <input type="date" id="memDate" />
+          <button id="addMem">Create Memory</button>
+        </div>
+      </div>
+      <div id="memUpcoming" class="tab-panel">
+        <div id="memGridUpcoming" class="grid " ></div> 
+      </div>
+      <div id="memUnlocked" class="tab-panel">
+        <div id="memGridUnlocked" class="grid" ></div>
+      </div>
+    </section>
+
+    <!-- Locked Vault Section -->
+    <section id="lockedSection" class="section-container">
+      <div class="tab-btns" id="lockedTabs">
+        <button class="tab-btn active" data-tab="lockAdd">Add Locked Photos</button>
+        <button class="tab-btn" data-tab="lockView">View Locked Photos</button>
+        <button class="tab-btn" id="lockedBackBtn" style="margin-left:auto; background:#ccc; color:#333;">Back</button>
+      </div>
+      <div id="lockAdd" class="tab-panel active">
+        <div class="vault-setup">
+          <input type="password" id="vaultPwd" placeholder="Set vault password" />
+          <button id="setPwd">Set Password</button>
+          <span id="pwdStatus"></span>
+        </div>
+        <div class="add-controls">
+          <input type="file" id="lockFile" accept="image/*" />
+          <input type="text" id="lockUrl" placeholder="Or paste image URL" />
+          <input type="text" id="lockCaption" placeholder="Caption (optional)" />
+          <button id="addLock">Add to Locked</button>
+        </div>
+      </div>
+      <div id="lockView" class="tab-panel">
+        <div class="vault-access">
+          <input type="password" id="vaultOpenPwd" placeholder="Enter password to open vault" />
+          <button id="openVault">Open Vault</button>
+          <button id="closeVault">Close Vault</button>
+        </div>
+        <div id="lockedGrid" class="grid locked-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- <footer style="text-align:center; padding:12px; color: var(--muted-dark);">
+    Demo — data stored locally in this browser. Not secure for real secrets.
+  </footer> -->
+</main>
+
+<footer>Demo — localStorage only</footer>
+
+<script src="scriptlast.js"></script>
+</body>
+</html>
